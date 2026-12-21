@@ -1,5 +1,7 @@
 # Dynamic Warehouse / LSMART 模拟器使用说明
 
+[English user guide](SIMULATOR_GUIDE.en.md)
+
 本说明适用于 Phase 2 Dynamic Warehouse（64 × 48 网格）的下单器、动态 LSMART 仿真和结果回放，主要介绍 Windows 与 VS Code 中的日常操作。
 
 从 [Dynamic-Warehouse-LSMART](https://github.com/shmuffin1234/Dynamic-Warehouse-LSMART) 克隆或下载本项目，打开包含 `.vscode/` 和 `Dynamic_Warehouse/` 的根目录即可使用。Phase 1（60 × 40 地图）是另一个独立项目。[Phase 1 Benchmark](https://github.com/shmuffin1234/Multi-Agent-Path-Finding)

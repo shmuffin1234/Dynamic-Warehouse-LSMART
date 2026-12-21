@@ -2,7 +2,7 @@
 
 An independent 64 × 48 warehouse simulator with time-dependent inbound and outbound orders, robot dispatch, multi-agent path planning, ARGoS execution and recorded experiment replay.
 
-**[中文使用说明](SIMULATOR_GUIDE.zh-CN.md)** · [Windows quick start](START_HERE.md) · [Model and research datasets](Dynamic_Warehouse/README.md) · [Dynamic LSMART guide](Dynamic_Warehouse/LSMART.md)
+**[English user guide](SIMULATOR_GUIDE.en.md)** · **[中文使用说明](SIMULATOR_GUIDE.zh-CN.md)** · [Windows quick start](START_HERE.md) · [Model and research datasets](Dynamic_Warehouse/README.md) · [Dynamic LSMART guide](Dynamic_Warehouse/LSMART.md)
 
 ![Dynamic Warehouse viewer](Dynamic_Warehouse/visualization/warehouse.png)
 

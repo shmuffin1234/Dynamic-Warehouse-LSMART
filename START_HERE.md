@@ -21,6 +21,7 @@ To view an earlier recording, select **View historical LSMART** and enter its ex
 
 ## Files
 
+- [English user guide](SIMULATOR_GUIDE.en.md)
 - [中文使用说明](SIMULATOR_GUIDE.zh-CN.md)
 - [Warehouse source, configuration and tests](Dynamic_Warehouse/README.md)
 - [LSMART commands and evidence guide](Dynamic_Warehouse/LSMART.md)

@@ -1,0 +1,210 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "0. Test order generator (测试下单器)",
+            "type": "debugpy",
+            "request": "launch",
+            "cwd": "${workspaceFolder}/Dynamic_Warehouse",
+            "console": "integratedTerminal",
+            "subProcess": false,
+            "env": {
+                "PYTHONDONTWRITEBYTECODE": "1"
+            },
+            "module": "unittest",
+            "args": [
+                "discover",
+                "-s",
+                "tests",
+                "-p",
+                "test_demand.py",
+                "-v"
+            ]
+        },
+        {
+            "name": "1. Build LSMART (首次构建)",
+            "type": "debugpy",
+            "request": "launch",
+            "cwd": "${workspaceFolder}/Dynamic_Warehouse",
+            "console": "integratedTerminal",
+            "subProcess": false,
+            "env": {
+                "PYTHONDONTWRITEBYTECODE": "1"
+            },
+            "program": "${workspaceFolder}/Dynamic_Warehouse/main.py",
+            "args": [
+                "--build-lsmart"
+            ]
+        },
+        {
+            "name": "2. Run LSMART (15 分钟)",
+            "type": "debugpy",
+            "request": "launch",
+            "cwd": "${workspaceFolder}/Dynamic_Warehouse",
+            "console": "integratedTerminal",
+            "subProcess": false,
+            "env": {
+                "PYTHONDONTWRITEBYTECODE": "1"
+            },
+            "program": "${workspaceFolder}/Dynamic_Warehouse/main.py",
+            "args": [
+                "--run-lsmart-dynamic",
+                "--start-hour",
+                "18",
+                "--seconds",
+                "900",
+                "--mode",
+                "scheduled",
+                "--fleet",
+                "30",
+                "--seed",
+                "42"
+            ]
+        },
+        {
+            "name": "3. Verify LSMART (验证最近完成的实验)",
+            "type": "debugpy",
+            "request": "launch",
+            "cwd": "${workspaceFolder}/Dynamic_Warehouse",
+            "console": "integratedTerminal",
+            "subProcess": false,
+            "env": {
+                "PYTHONDONTWRITEBYTECODE": "1"
+            },
+            "program": "${workspaceFolder}/Dynamic_Warehouse/main.py",
+            "args": [
+                "--verify-lsmart"
+            ]
+        },
+        {
+            "name": "4. View LSMART (回放最近完成的实验)",
+            "type": "debugpy",
+            "request": "launch",
+            "cwd": "${workspaceFolder}/Dynamic_Warehouse",
+            "console": "integratedTerminal",
+            "subProcess": false,
+            "env": {
+                "PYTHONDONTWRITEBYTECODE": "1"
+            },
+            "program": "${workspaceFolder}/Dynamic_Warehouse/main.py",
+            "args": [
+                "--replay-lsmart",
+                "--port",
+                "8766"
+            ]
+        },
+        {
+            "name": "Run LSMART (24 小时)",
+            "type": "debugpy",
+            "request": "launch",
+            "cwd": "${workspaceFolder}/Dynamic_Warehouse",
+            "console": "integratedTerminal",
+            "subProcess": false,
+            "env": {
+                "PYTHONDONTWRITEBYTECODE": "1"
+            },
+            "program": "${workspaceFolder}/Dynamic_Warehouse/main.py",
+            "args": [
+                "--run-lsmart-dynamic",
+                "--days",
+                "1",
+                "--mode",
+                "scheduled",
+                "--fleet",
+                "30",
+                "--seed",
+                "42"
+            ]
+        },
+        {
+            "name": "Generate orders (生成24小时订单)",
+            "type": "debugpy",
+            "request": "launch",
+            "cwd": "${workspaceFolder}/Dynamic_Warehouse",
+            "console": "integratedTerminal",
+            "subProcess": false,
+            "env": {
+                "PYTHONDONTWRITEBYTECODE": "1"
+            },
+            "program": "${workspaceFolder}/Dynamic_Warehouse/main.py",
+            "args": [
+                "--lsmart-dynamic",
+                "--days",
+                "1",
+                "--mode",
+                "scheduled",
+                "--fleet",
+                "30",
+                "--seed",
+                "42"
+            ]
+        },
+        {
+            "name": "Open standalone warehouse (独立模拟器)",
+            "type": "debugpy",
+            "request": "launch",
+            "cwd": "${workspaceFolder}/Dynamic_Warehouse",
+            "console": "integratedTerminal",
+            "subProcess": false,
+            "env": {
+                "PYTHONDONTWRITEBYTECODE": "1"
+            },
+            "program": "${workspaceFolder}/Dynamic_Warehouse/main.py",
+            "args": [
+                "--serve",
+                "--port",
+                "8765"
+            ]
+        },
+        {
+            "name": "Verify historical LSMART (验证指定实验)",
+            "type": "debugpy",
+            "request": "launch",
+            "cwd": "${workspaceFolder}/Dynamic_Warehouse",
+            "console": "integratedTerminal",
+            "subProcess": false,
+            "env": {
+                "PYTHONDONTWRITEBYTECODE": "1"
+            },
+            "program": "${workspaceFolder}/Dynamic_Warehouse/main.py",
+            "args": [
+                "--verify-lsmart",
+                "${input:historicalRun}"
+            ],
+            "presentation": {
+                "group": "History",
+                "order": 1
+            }
+        },
+        {
+            "name": "View historical LSMART (回放指定实验)",
+            "type": "debugpy",
+            "request": "launch",
+            "cwd": "${workspaceFolder}/Dynamic_Warehouse",
+            "console": "integratedTerminal",
+            "subProcess": false,
+            "env": {
+                "PYTHONDONTWRITEBYTECODE": "1"
+            },
+            "program": "${workspaceFolder}/Dynamic_Warehouse/main.py",
+            "args": [
+                "--replay-lsmart",
+                "${input:historicalRun}",
+                "--port",
+                "8766"
+            ],
+            "presentation": {
+                "group": "History",
+                "order": 2
+            }
+        }
+    ],
+    "inputs": [
+        {
+            "id": "historicalRun",
+            "type": "promptString",
+            "description": "Existing LSMART result directory to verify or replay",
+            "default": ""
+        }
+    ]
+}

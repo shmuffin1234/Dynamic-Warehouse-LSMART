@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dynamic Warehouse · Fleet simulation</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/style.css">
+<script defer src="/app.js"></script>
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <div class="brand"><svg width="37" height="37" viewBox="0 0 40 40" aria-hidden="true">
+      <rect width="40" height="40" rx="11" fill="#10273c"/>
+      <g fill="none" stroke="#61e1c3" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M9 15 20 9l11 6-11 6z"/><path d="m9 21 11 6 11-6m-22 6 11 6 11-6"/>
+      </g></svg>
+      <div><h1>Dynamic Warehouse</h1><span id="seed">Fleet simulation</span></div>
+    </div>
+    <div class="settings">
+      <label>Demand <select id="mode">
+        <option value="uniform">Uniform</option><option value="scheduled">Scheduled</option>
+        <option value="noisy">Noisy</option><option value="shocks">Shocks</option>
+      </select></label>
+      <div class="fleet"><label for="fleet">Robots</label><div class="stepper">
+        <button id="less" aria-label="Remove five robots">−</button>
+        <input id="fleet" aria-label="Number of robots" type="number" min="10" max="100" value="30">
+        <button id="more" aria-label="Add five robots">+</button>
+      </div></div>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <section class="stage">
+    <div class="maphead">
+      <h2>Warehouse floor</h2>
+      <div class="tools">
+        <label><input id="robots" type="checkbox" checked> Robots</label>
+        <label><input id="ids" type="checkbox" checked> IDs</label>
+        <label><input id="paths" type="checkbox" checked> Paths</label>
+        <select id="layer" aria-label="Map layer">
+          <option value="off">Floor plan</option>
+          <option value="expected">Expected demand</option>
+          <option value="releases">Released orders</option>
+          <option value="traffic">Robot traffic</option>
+          <option value="waits">Waits · last 5 min</option>
+          <option value="history">Waits · since 00:00</option>
+        </select>
+      </div>
+    </div>
+    <div class="floor">
+      <canvas id="map" role="img" aria-label="Live 64 by 48 floor with rack faces and robot locations"></canvas>
+      <div id="tooltip" hidden></div>
+      <div id="loading" role="status">Simulating from midnight…</div>
+    </div>
+    <div id="legend"></div>
+    <div class="transport">
+      <div class="buttons">
+        <button id="reset" aria-label="Reset to midnight" title="Reset to midnight"><svg viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg></button>
+        <button id="play" aria-label="Play"><svg viewBox="0 0 24 24"><path d="M6 4l13 8-13 8z"/></svg></button>
+        <button id="step" aria-label="Step one second" title="Step one second"><svg viewBox="0 0 24 24"><path d="M5 5l10 7-10 7zM19 5v14"/></svg></button>
+        <select id="speed" aria-label="Playback speed">
+          <option value="1">1×</option><option value="4" selected>4×</option><option value="12">12×</option>
+          <option value="60">60×</option><option value="300">300×</option><option value="900">900×</option>
+        </select>
+      </div>
+      <div class="timeline">
+        <input id="seek" aria-label="Simulation time" type="range" min="0" max="86400" step="1" value="0">
+        <div><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div>
+      </div>
+      <div class="clock"><output id="time">00:00:00</output><small id="status">Paused</small></div>
+    </div>
+    <div id="error" role="alert" hidden></div>
+  </section>
+  <aside>
+    <section>
+      <div class="heading"><h2>Order flow</h2><small>Since midnight</small></div>
+      <div class="kpis">
+        <div><strong id="released">–</strong>Released</div>
+        <div><strong id="pending">–</strong>Pending</div>
+        <div><strong id="active">–</strong>Active</div>
+        <div><strong id="completed">–</strong>Completed</div>
+      </div>
+      <div class="util"><span>Robot utilization <small>· 5 min</small></span><b id="busy">–</b></div>
+      <div class="track"><i id="utilbar"></i></div>
+    </section>
+    <section>
+      <div class="heading"><h2>Zone activity</h2><span id="rate"></span></div>
+      <table class="zones">
+        <thead><tr><th>Zone</th><th>Expected</th><th>Released</th><th>In</th><th>Out</th></tr></thead>
+        <tbody id="zones"></tbody>
+      </table>
+      <div class="note">Expected now · Releases and crossings in 5 min</div>
+    </section>
+    <section>
+      <div class="heading"><h2>Service stations</h2><small>Queue now</small></div>
+      <div id="stations"></div>
+      <div class="note" id="quality">Service utilization over the last 5 min</div>
+    </section>
+  </aside>
+</main>
+</body>
+</html>

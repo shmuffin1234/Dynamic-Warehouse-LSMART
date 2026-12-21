@@ -1,0 +1,19 @@
+{
+  "width": 64, "height": 48,
+  "zones": {
+    "A": {"name":"Fast pick", "axis":"y", "width":2, "lanes":[5,8,12,16,19], "runs":[[5,6],[14,7]]},
+    "B": {"name":"Case reserve", "axis":"x", "width":2, "lanes":[5,9,12,16], "runs":[[25,7],[34,5]]},
+    "C": {"name":"Dense storage", "axis":"y", "width":2, "lanes":[44,47,50,53,56,59], "runs":[[6,8],[16,5]]},
+    "D": {"name":"Bulk storage", "axis":"x", "width":3, "lanes":[27,32,36,40], "runs":[[4,5],[12,8]]},
+    "E": {"name":"Split pick", "axis":"y", "width":2, "lanes":[25,28,32,36,39], "runs":[[28,5],[36,7]]},
+    "F": {"name":"Long goods", "axis":"x", "width":2, "lanes":[28,31,34,38,41], "runs":[[45,8],[56,4]]}
+  },
+  "pack_islands": [[10,23,6,2],[46,23,6,2]],
+  "stations": {
+    "O1":[[9,23]], "O2":[[16,24]], "O3":[[45,23]], "O4":[[52,24]],
+    "I1":[[1,11]], "I2":[[62,36]]
+  },
+  "parking_rows":[1,46], "parking_ranges":[[5,20],[24,41],[45,60]],
+  "intersections":{"West":[21,22,4,4],"East":[41,22,3,4]},
+  "region_splits":[23,42,24]
+}

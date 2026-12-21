@@ -1,0 +1,11 @@
+{
+    "files.exclude": {
+        ".runtime": true,
+        "**/__pycache__": true,
+        "**/*.pyc": true
+    },
+    "search.exclude": {
+        "**/.runtime/**": true,
+        "**/outputs/**": true
+    }
+}
